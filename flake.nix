@@ -32,58 +32,17 @@
   };
 
 
-  outputs = inputs@{ self, nixpkgs, nix-flatpak, agenix, ... }: 
-  let
-    lib = nixpkgs.lib;
+  outputs = inputs@{ self, nixpkgs, ... }:
+    let
+      system = "x86_64-linux";
+      pkgs = nixpkgs.legacyPackages.${system};
+    in {
+      nixosConfigurations.forge = nixpkgs.lib.nixosSystem {
+        inherit system;
+        specialArgs = { inherit inputs self; };
+        modules = [ ./hosts/forge ];
+      };
 
-    configDir = ./modules;
-    generatedModules = lib.map (file: configDir + "/${file}") 
-      (lib.filter (file: lib.hasSuffix ".nix" file) 
-        (lib.attrNames (builtins.readDir configDir)));
-
-    # devShell 统一用的 pkgs
-    mkPkgs = system: import nixpkgs { inherit system; };
-    system = "x86_64-linux";
-    pkgs = mkPkgs system;
-    devShellDir = ./devshells;
-  in
-  {
-    # 手动打包内容
-    # ...
-
-    # 系统配置
-    nixosConfigurations.forge = nixpkgs.lib.nixosSystem {
-      inherit system;
-      specialArgs = { inherit inputs self; };
-      
-      modules = [
-        ./configuration.nix
-        nix-flatpak.nixosModules.nix-flatpak
-
-        agenix.nixosModules.default
-        ({ pkgs, ... }: {
-          environment.systemPackages = [
-            agenix.packages.${pkgs.stdenv.hostPlatform.system}.default
-          ];
-        })
-
-        inputs.home-manager.nixosModules.home-manager
-        {
-          home-manager.useGlobalPkgs = true;
-          home-manager.useUserPackages = true;
-          home-manager.backupFileExtension = "hm-bak";
-          home-manager.users.zikun = { ... }: {
-            imports = [
-              agenix.homeManagerModules.default
-              ./home/home.nix
-            ];
-          };
-        }
-      ] ++ generatedModules; 
+      devShells.${system}.default = import ./devshells/python.nix { inherit pkgs; };
     };
-
-    devShells.${system} = {
-      default = import (devShellDir + "/python.nix") { inherit pkgs; };
-    };
-  };
 }

@@ -3,7 +3,7 @@
 { config, ... }:
 {
   age.secrets.win11-rdp = {
-    file = ./secrets/win11-rdp.age;
+    file = ../../../secrets/win11-rdp.age;
 
     # 让用户脚本可读
     owner = "zikun";
