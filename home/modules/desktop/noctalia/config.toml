@@ -1,0 +1,333 @@
+# Migrated from settings-v4.json. GUI overrides are stored separately in XDG_STATE_HOME.
+[accessibility]
+ui_scale = 1.0
+font_scale = 1.0
+
+[shell]
+corner_radius_scale = 1.0
+avatar_path = "/home/zikun/.face"
+clipboard_enabled = true
+polkit_agent = true
+telemetry_enabled = false
+
+[shell.animation]
+enabled = true
+speed = 1.15
+
+[shell.shadow]
+direction = "down_right"
+
+[shell.panel]
+transparency_mode = "soft"
+borders = false
+shadow = true
+launcher_placement = "floating"
+launcher_position = "top_center"
+control_center_placement = "attached"
+wallpaper_placement = "attached"
+session_placement = "floating"
+open_near_click_control_center = true
+
+[shell.launcher]
+layout = "simple"
+app_grid = false
+categories = true
+show_icons = true
+sort_by_usage = true
+auto_paste = "off"
+
+[bar]
+order = ["main"]
+
+[bar.main]
+position = "top"
+layer = "auto"
+thickness = 34
+background_opacity = 0.55
+compositor_blur = false
+border_width = 0.0
+radius = 12
+margin_edge = 1
+margin_ends = 2
+padding = 2
+widget_spacing = 6
+capsule = true
+capsule_opacity = 0.8
+capsule_thickness = 0.82
+capsule_radius = 10
+shadow = true
+auto_hide = false
+reserve_space = true
+start = ["launcher", "clock", "cpu", "cpu-temp", "ram", "notifications", "clipboard", "active_window", "media"]
+center = ["workspaces"]
+end = ["net-rx", "net-tx", "lock_keys", "tray", "network", "bluetooth", "brightness", "volume", "battery", "wallpaper", "control-center"]
+
+[bar.main.dead_zone.actions]
+middle = "panel-toggle launcher"
+right = "panel-toggle control-center"
+
+[widget.clock]
+format = "{:%H:%M:%S %a, %b %d}日"
+tooltip_format = "{:%H:%M:%S %a, %b %d}"
+
+[widget.cpu]
+type = "sysmon"
+stat = "cpu_usage"
+
+[widget.cpu-temp]
+type = "sysmon"
+stat = "cpu_temp"
+
+[widget.ram]
+type = "sysmon"
+stat = "ram_used"
+
+[widget.active_window]
+max_length = 145
+title_scroll = "on_hover"
+colorize_icons = false
+
+[widget.media]
+max_length = 155
+title_scroll = "on_hover"
+hide_when_no_media = true
+hide_when_idle = true
+
+[widget.workspaces]
+style = "regular"
+show_labels = true
+label_source = "id"
+max_label_chars = 2
+labels_only_when_occupied = true
+hide_when_empty = false
+focused_color = "primary"
+occupied_color = "secondary"
+empty_color = "secondary"
+font_weight = 700
+
+[widget.net-rx]
+type = "sysmon"
+stat = "net_rx"
+network_speed_compact = true
+
+[widget.net-tx]
+type = "sysmon"
+stat = "net_tx"
+network_speed_compact = true
+
+[widget.lock_keys]
+show_caps_lock = true
+show_num_lock = true
+show_scroll_lock = false
+hide_when_off = true
+
+[widget.tray]
+drawer = true
+
+[widget.network]
+peek = true
+
+[widget.bluetooth]
+peek = true
+
+[widget.brightness]
+peek = true
+
+[widget.volume]
+peek = true
+
+[widget.volume.actions]
+middle = "exec sh -c 'pwvucontrol || pavucontrol'"
+
+[dock]
+enabled = true
+position = "bottom"
+background_opacity = 0.8
+compositor_blur = false
+radius = 16
+margin_edge = 8
+icon_size = 40
+auto_hide = true
+reserve_space = false
+show_running = true
+active_monitor_only = true
+colorize_icons = false
+magnification = false
+show_dots = true
+inactive_opacity = 0.6
+launcher_position = "start"
+
+[theme]
+mode = "dark"
+source = "wallpaper"
+builtin = "Catppuccin"
+# v4 rainbow has no exact v5 equivalent; start with the content palette.
+wallpaper_scheme = "m3-content"
+
+[theme.templates]
+enable_builtin_templates = true
+builtin_ids = ["gtk3", "gtk4", "qt", "kcolorscheme", "kitty", "niri", "helix", "btop"]
+
+[wallpaper]
+enabled = true
+directory = "/home/zikun/Pictures/Wallpapers"
+fill_mode = "crop"
+fill_color = "#000000"
+transition = ["fade", "disc", "stripes", "wipe", "pixel", "honeycomb"]
+transition_duration = 2500
+edge_smoothness = 0.17
+transition_on_startup = true
+sync_transitions = true
+
+[wallpaper.automation]
+enabled = false
+interval_seconds = 1800
+
+[backdrop]
+enabled = true
+blur_intensity = 0.3
+tint_intensity = 0.5
+
+[notification]
+enable_daemon = true
+layer = "overlay"
+background_opacity = 0.8
+border = false
+
+[osd]
+position = "top_right"
+hide_delay_ms = 2500
+background_opacity = 0.66
+border = false
+
+[lockscreen]
+enabled = true
+lock_before_suspend = true
+blur_intensity = 0.0
+tint_intensity = 0.0
+
+[idle.behavior.screen-off]
+enabled = true
+timeout = 315
+action = "screen_off"
+
+[idle.behavior.lock]
+enabled = true
+timeout = 355
+action = "lock"
+
+[idle.behavior.suspend]
+enabled = true
+timeout = 1800
+action = "lock_and_suspend"
+
+[system.monitor]
+enabled = true
+
+[location]
+auto_locate = false
+address = "Yinzhou, Ningbo, China"
+
+[weather]
+enabled = true
+unit = "celsius"
+effects = true
+
+[brightness]
+enable_ddcutil = true
+
+[audio]
+enable_overdrive = false
+enable_sounds = true
+enable_volume_sounds = true
+enable_notification_sounds = true
+sound_volume = 0.3
+spectrum_frame_rate = 30
+
+[bluetooth]
+connect_when_enabled = true
+
+[nightlight]
+enabled = false
+temperature_day = 6500
+temperature_night = 4000
+
+[desktop_widgets]
+enabled = true
+schema_version = 2
+widget_order = ["clock", "weather", "cpu", "memory"]
+
+# v5 uses center coordinates rather than v4 top-left coordinates.
+[desktop_widgets.widget.clock]
+type = "clock"
+output = "eDP-1"
+cx = 190.0
+cy = 100.0
+box_width = 350.0
+box_height = 180.0
+
+[desktop_widgets.widget.clock.settings]
+format = "{:%H:%M}\n{:%d %B %Y}"
+color = "tertiary"
+background = false
+
+[desktop_widgets.widget.weather]
+type = "weather"
+output = "eDP-1"
+cx = 730.0
+cy = 130.0
+box_width = 310.0
+box_height = 170.0
+
+[desktop_widgets.widget.weather.settings]
+background = false
+
+[desktop_widgets.widget.cpu]
+type = "sysmon"
+output = "eDP-1"
+cx = 160.0
+cy = 410.0
+box_width = 300.0
+box_height = 150.0
+
+[desktop_widgets.widget.cpu.settings]
+stat = "cpu_usage"
+display = "graph"
+background = false
+
+[desktop_widgets.widget.memory]
+type = "sysmon"
+output = "eDP-1"
+cx = 160.0
+cy = 675.0
+box_width = 300.0
+box_height = 150.0
+
+[desktop_widgets.widget.memory.settings]
+stat = "ram_pct"
+display = "graph"
+background = false
+
+[[control_center.shortcuts]]
+type = "wifi"
+[[control_center.shortcuts]]
+type = "bluetooth"
+[[control_center.shortcuts]]
+type = "power_profile"
+[[control_center.shortcuts]]
+type = "caffeine"
+[[control_center.shortcuts]]
+type = "screen_recorder"
+[[control_center.shortcuts]]
+type = "nightlight"
+
+[hooks]
+session_unlocked = "fcitx5"
+
+[plugins]
+enabled = ["noctalia/screen_recorder", "noctalia/translator"]
+
+[plugin_settings."noctalia/screen_recorder"]
+frame_rate = 60
+show_cursor = true
+video_source = "portal"
